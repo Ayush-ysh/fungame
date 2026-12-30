@@ -79,11 +79,21 @@ export function WaxLetter({
                 <MediaFrame item={media.finale.letterPhoto} variant="letter" className="h-44 w-full sm:h-52" />
               </div>
 
-              <div className="space-y-4 font-display text-lg leading-relaxed text-champagne/92 sm:text-xl">
-                <p className="text-2xl font-semibold italic text-champagne">{finale.letter.greeting}</p>
-                {finale.letter.paragraphs.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
+              <div className="space-y-4 text-center font-display text-lg leading-relaxed text-champagne/92 sm:text-xl">
+                <p className="text-left text-2xl font-semibold italic text-champagne">{finale.letter.greeting}</p>
+                {finale.letter.paragraphs.map((p, i) => {
+                  const isLast = i === finale.letter.paragraphs.length - 1;
+                  return (
+                    <p
+                      key={i}
+                      className={`whitespace-pre-line ${
+                        isLast ? 'text-xl font-semibold italic text-champagne sm:text-2xl' : ''
+                      }`}
+                    >
+                      {p}
+                    </p>
+                  );
+                })}
               </div>
 
               <div className="border-t border-champagne/15 pt-4 text-right">
